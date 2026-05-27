@@ -1,0 +1,17 @@
+services:
+  servidor:
+    container_name: servidor
+    build:
+      context: ./aplicacion
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  cliente:
+    container_name: cliente
+    build:
+      context: ./peliculas
+    depends_on:
+      - servidor
+    stdin_open: true
+    tty: true
